@@ -1,3 +1,9 @@
+CHANGES IN VERSION 1.43.1
+-------------------------
+
+    o RSEM gene-level import now gives an error if gene IDs
+      differ in content or order across files.
+
 CHANGES IN VERSION 1.41.1
 -------------------------
 

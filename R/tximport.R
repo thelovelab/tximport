@@ -702,6 +702,13 @@ computeRsemGeneLevel <- function(files, importer,
       raw <- as.data.frame(importer(files[i]))
     }, type="message")
     stopifnot(all(c(geneIdCol, abundanceCol, lengthCol) %in% names(raw)))
+    # check for same-across-samples
+    if (i == 1) {
+      geneId <- as.character(raw[[geneIdCol]])
+    } else if (!identical(geneId, as.character(raw[[geneIdCol]]))) {
+      stop("gene IDs in file ", i, " do not match those in file 1:
+  all files must contain the same genes in the same order")
+    }
     if (i == 1) {
       mat <- matrix(nrow=nrow(raw),ncol=length(files))
       rownames(mat) <- raw[[geneIdCol]]
